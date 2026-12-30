@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Defines the character encoding of the website -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on mobile phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website title displayed in the browser tab -->
+    <title>Manish Kumar | Climate & Sustainability</title>
+
+    <!-- Google Fonts for an elegant professional appearance -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* -------------------------------
+           1. GENERAL WEBSITE SETTINGS
+        --------------------------------*/
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f8f3;
+            color: #28382f;
+            line-height: 1.7;
+        }
+
+        :root {
+            --green: #355b46;
+            --light-green: #e8eee6;
+            --cream: #f8f8f3;
+            --dark: #24352b;
+            --muted: #68766c;
+        }
+
+        /* -------------------------------
+           2. NAVIGATION BAR
+        --------------------------------*/
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: rgba(248,248,243,0.96);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e5e8df;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #7a9b72;
+        }
+
+        /* -------------------------------
+           3. HERO / HOME SECTION
+        --------------------------------*/
+
+        .hero {
+            min-height: 570px;
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(110deg, #eef1e9 0%, #f8f8f3 70%);
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .eyebrow {
+            color: #668267;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.12;
+            color: var(--dark);
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #668267;
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 620px;
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #243e30;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--green);
+            border: 1px solid var(--green);
+        }
+
+        /* -------------------------------
+           4. COMMON SECTION STYLING
+        --------------------------------*/
+
+        section {
+            padding: 85px 10%;
+            scroll-margin-top: 70px;
+        }
+
+        .section-label {
+            color: #779273;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        /* -------------------------------
+           5. ABOUT ME SECTION
+        --------------------------------*/
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .profile-placeholder {
+            min-height: 340px;
+            background: #dfe8dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            color: var(--green);
+            border-radius: 4px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 17px;
+        }
+
+        /* -------------------------------
+           6. EDUCATION SECTION
+        --------------------------------*/
+
+        .education {
+            background: #eef1e9;
+        }
+
+        .education-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-left: 4px solid #779273;
+        }
+
+        .education-card h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 8px;
+        }
+
+        .education-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* -------------------------------
+           7. RESEARCH INTERESTS
+        --------------------------------*/
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .interest-card {
+            background: white;
+            padding: 28px;
+            border: 1px solid #e8eae3;
+            transition: 0.3s;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        }
+
+        .interest-card h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+            color: var(--green);
+        }
+
+        .interest-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* -------------------------------
+           8. PROJECTS AND RESEARCH
+        --------------------------------*/
+
+        .projects {
+            background: #eef1e9;
+        }
+
+        .project-card {
+            background: white;
+            padding: 28px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+        }
+
+        .project-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #e8eee6;
+            color: var(--green);
+            padding: 5px 12px;
+            margin-top: 15px;
+            font-size: 11px;
+        }
+
+        /* -------------------------------
+           9. SKILLS SECTION
+        --------------------------------*/
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: #e8eee6;
+            color: var(--green);
+            padding: 12px 18px;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        /* -------------------------------
+           10. EXPERIENCE AND ACHIEVEMENTS
+        --------------------------------*/
+
+        .experience {
+            background: #eef1e9;
+        }
+
+        .experience-card {
+            padding: 25px;
+            background: white;
+            margin-bottom: 15px;
+        }
+
+        .experience-card h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .experience-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* -------------------------------
+           11. CONTACT SECTION
+        --------------------------------*/
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .contact a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* -------------------------------
+           12. FOOTER
+        --------------------------------*/
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        /* -------------------------------
+           13. MOBILE RESPONSIVE DESIGN
+        --------------------------------*/
+
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 75px 7%;
+            }
+
+            section {
+                padding: 60px 7%;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==================================
+         NAVIGATION MENU
+    =================================== -->
+
+    <nav>
+
+        <div class="logo">Manish Kumar.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- ==================================
+         HOME SECTION
+         Write your name and introduction here.
+    =================================== -->
+
+    <header class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Climate Change | Sustainability
+            </div>
+
+            <h1>
+                Hello, I'm <span>Manish Kumar</span>.
+                <br>
+                Exploring Climate Resilient and Sustainble Future.
+            </h1>
+
+            <p>
+                MSc Climate Change and Sustainability student
+
+            </p>
+
+            <a href="#about" class="btn">Discover My Journey</a>
+
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================================
+         ABOUT ME
+    =================================== -->
+
+    <section id="about">
+
+        <div class="about">
+
+            <!-- Replace this box with your profile photograph if desired -->
+
+            <div class="profile-placeholder">
+
+                <p>
+
+                    <br><br>
+
+                </p>
+
+            </div>
+
+            <div class="about-text">
+
+                <div class="section-label">A little about me</div>
+
+                <h2 class="section-title">About Me</h2>
+
+                <p>
+                    I am Manish Kumar, currently pursuing an MSc in Climate Change and Sustainability at Azim Premji University, after completing a BSc (Hons) in Economics at the Central University of Andhra Pradesh. Presently, I am interning as a Subnational Climate Intern at WRI India.  My background includes climate and environmental research, data analysis, GIS and remote sensing, and Policy, with an interest in sustainability and climate change. I am keen to build on my academic background and apply these skills in a practical professional world.
+                </p>
+
+                <p>
+
+                </p>
+
+                <p>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         EDUCATION
+    =================================== -->
+
+    <section class="education" id="education">
+
+        <div class="section-label">My academic journey</div>
+
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-card">
+
+            <h3>Master of Science (MSc)</h3>
+
+            <p>
+                Programme: [WRITE YOUR COURSE NAME]
+                <br>
+                University: [WRITE YOUR UNIVERSITY NAME]
+                <br>
+                Duration: [WRITE YOUR YEARS]
+                <br>
+                Specialisation: Climate Change and Sustainability
+            </p>
+
+        </div>
+
+        <div class="education-card">
+
+            <h3>Bachelor's Degree</h3>
+
+            <p>
+                Degree: [WRITE YOUR DEGREE]
+                <br>
+                University: [WRITE YOUR UNIVERSITY]
+                <br>
+                Duration: [WRITE YOUR YEARS]
+            </p>
+
+        </div>
+
+        <div class="education-card">
+
+            <h3>Additional Education</h3>
+
+            <p>
+                [ADD OTHER QUALIFICATIONS, TRAINING OR ACADEMIC
+                DETAILS HERE. DELETE THIS SECTION IF NOT REQUIRED.]
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         RESEARCH INTERESTS
+    =================================== -->
+
+    <section id="research">
+
+        <div class="section-label">What I am interested in</div>
+
+        <h2 class="section-title">Research Interests</h2>
+
+        <div class="grid">
+
+            <div class="interest-card">
+
+                <h3>Climate Change</h3>
+
+                <p>
+                    [WRITE ABOUT YOUR INTEREST IN CLIMATE SCIENCE,
+                    CLIMATE IMPACTS, ADAPTATION OR MITIGATION.]
+                </p>
+
+            </div>
+
+            <div class="interest-card">
+
+                <h3>Sustainable Development</h3>
+
+                <p>
+                    [WRITE ABOUT YOUR INTEREST IN SUSTAINABLE
+                    DEVELOPMENT, SDGs AND ENVIRONMENTAL PLANNING.]
+                </p>
+
+            </div>
+
+            <div class="interest-card">
+
+                <h3>Environmental Policy</h3>
+
+                <p>
+                    [WRITE ABOUT ENVIRONMENTAL GOVERNANCE,
+                    POLICY AND CLIMATE ACTION.]
+                </p>
+
+            </div>
+
+            <div class="interest-card">
+
+                <h3>Renewable Energy</h3>
+
+                <p>
+                    [WRITE ABOUT CLEAN ENERGY, ENERGY TRANSITIONS
+                    AND LOW-CARBON DEVELOPMENT.]
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         PROJECTS AND RESEARCH WORK
+    =================================== -->
+
+    <section class="projects" id="projects">
+
+        <div class="section-label">My academic work</div>
+
+        <h2 class="section-title">Projects & Research</h2>
+
+        <div class="project-card">
+
+            <h3>[PROJECT TITLE 1]</h3>
+
+            <p>
+                [WRITE ABOUT YOUR PROJECT. Explain the research
+                question, objectives, methodology and findings.]
+            </p>
+
+            <span class="project-tag">Academic Research</span>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>[PROJECT TITLE 2]</h3>
+
+            <p>
+                [DESCRIBE YOUR SECOND PROJECT, FIELDWORK,
+                ASSIGNMENT OR RESEARCH ACTIVITY.]
+            </p>
+
+            <span class="project-tag">Environmental Studies</span>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>[DISSERTATION / RESEARCH TOPIC]</h3>
+
+            <p>
+                [WRITE YOUR DISSERTATION TITLE OR RESEARCH
+                INTEREST. YOU CAN UPDATE THIS LATER.]
+            </p>
+
+            <span class="project-tag">Research Project</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         SKILLS
+    =================================== -->
+
+    <section id="skills">
+
+        <div class="section-label">My capabilities</div>
+
+        <h2 class="section-title">Skills & Expertise</h2>
+
+        <div class="skill-list">
+
+            <!-- Replace or add skills according to your abilities -->
+
+            <span class="skill">Research and Data Analysis</span>
+
+            <span class="skill">Remote Sensing and GIS</span>
+
+            <span class="skill">R Programming</span>
+
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         EXPERIENCE AND ACHIEVEMENTS
+    =================================== -->
+
+    <section class="experience" id="experience">
+
+        <div class="section-label">Beyond the classroom</div>
+
+        <h2 class="section-title">Experience & Achievements</h2>
+
+        <div class="experience-card">
+
+            <h3>[INTERNSHIP / WORK EXPERIENCE]</h3>
+
+            <p>
+                Organisation: [WRITE ORGANISATION NAME]
+                <br>
+                Duration: [WRITE DURATION]
+                <br>
+                Responsibilities: [WRITE WHAT YOU DID]
+            </p>
+
+        </div>
+
+        <div class="experience-card">
+
+            <h3>[CERTIFICATION / WORKSHOP / ACHIEVEMENT]</h3>
+
+            <p>
+                [WRITE THE DETAILS OF YOUR CERTIFICATION,
+                WORKSHOP, SEMINAR, AWARD OR VOLUNTEERING.]
+            </p>
+
+        </div>
+
+        <div class="experience-card">
+
+            <h3>[OTHER EXPERIENCE]</h3>
+
+            <p>
+                [WRITE ANY ADDITIONAL EXPERIENCE HERE.]
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         CONTACT DETAILS
+    =================================== -->
+
+    <section class="contact" id="contact">
+
+        <div class="section-label">Let's connect</div>
+
+        <h2 class="section-title">Get In Touch</h2>
+
+        <p>
+            I am always interested in connecting with people
+            working in climate change, sustainability, and related fields.
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:YOUR_EMAIL@example.com">
+                manishmbsns@gmail.com
+            </a>
+        </p>
+
+        <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/" target="_blank">
+                https://www.linkedin.com/in/manish-kumar-a532ab283/
+            </a>
+        </p>
+
+        <p>
+            Location: Bengaluru, Karnataka, India
+        </p>
+
+    </section>
+
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Manish Kumar | Personal Academic Portfolio
+        </p>
+
+        <p>
+            Climate Change • Sustainability
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
